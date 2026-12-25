@@ -7,15 +7,15 @@ nav_order: 1
 ---
 
 <!--
-Configura aquí tus URLs (Google Sheets en CSV + Google Form).
-- csv_url: URL pública a CSV (desde "Publicar en la web" en Google Sheets)
+Configura aquí tus URLs (archivo CSV + Google Form).
+- csv_url: archivo assets/bridgeit/fichas.csv (descarga de la pestaña "Pública"; nunca la de respuestas, que lleva correos)
 - form_url: URL pública de tu Google Form (para que la gente envíe su ficha)
 -->
 
 <div id="matchapp"
      class="match-app"
-     data-csv-url="https://docs.google.com/spreadsheets/d/e/2PACX-1vQeIaaWFgqIGzpKk4tOBTU0bAoE8A_Vwf01W4i-k7E8zJfOMVqhTVzffTaDmSIntZAF-b0yyyYv0b2S/pub?output=csv"
-     data-form-url="https://forms.gle/yRAZqbp4tGaTmLaq7"
+     data-csv-url="{{ '/assets/bridgeit/fichas.csv' | relative_url }}"
+     data-form-url="https://docs.google.com/forms/d/e/1FAIpQLSdAkgYGKxEMxGPpqJ_jr1sSbnDA2Rs1SLJR8FduskkN5hd24w/viewform"
      data-detail-url="{{ '/bridgeit/item/' | relative_url }}">
 
   <noscript>

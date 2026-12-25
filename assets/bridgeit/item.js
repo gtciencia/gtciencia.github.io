@@ -338,8 +338,7 @@
       return;
     }
 
-    const csvParam = getParam('csv');
-    const CSV_URL = (csvParam || root?.dataset.csvUrl || window.__MATCH_CSV__ || '').trim();
+    const CSV_URL = (root?.dataset.csvUrl || '').trim();
 
     if (!CSV_URL) {
       body.innerHTML = `
@@ -431,7 +430,7 @@
           'URL pagina',
           'URL perfil',
         ],
-        [/p(á|a)gina/i, /perfil/i, /\bprofile\b/i, /url.*(p(á|a)gina|perfil)/i]
+        [/p(á|a)gina bridge/i, /perfil/i, /\bprofile\b/i, /url.*(p(á|a)gina|perfil)/i]
       ));
 
       const logo = safeHref(pickSmart(

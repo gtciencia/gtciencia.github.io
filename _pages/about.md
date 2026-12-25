@@ -1,17 +1,14 @@
 ---
 layout: about
-title: about
+title: Inicio
 permalink: /
-subtitle: <a href='www.coit.es'>Coleigo Oficial de Ingenieros de Telecomunicación</a>.
 
-profile:
-  align: right
-  image: concepto_gtciencia.png
-  image_circular: false # crops the image to make it circular
-  more_info: >
-    <p>C/ Almagro</p>
-    <p>Madrid, España</p>
-    <p>Colegio Oficial de Ingenieros de Telecomunicación</p>
+hero:
+  etiqueta: Grupo de trabajo del COIT
+  titulo: GT Ciencia
+  texto: Colaboración entre universidades y empresas en el ámbito de las telecomunicaciones.
+  imagen: /assets/img/concepto_gtciencia.png
+  imagen_alt: "GT Ciencia, Colegio Oficial de Ingenieros de Telecomunicación"
 
 selected_papers: false # includes a list of papers marked as "selected={true}"
 social: false # includes social icons at the bottom of the page
@@ -29,14 +26,17 @@ latest_posts:
 
 El GT Ciencia nace con el propósito de facilitar y potenciar la colaboración entre universidades y empresas en el ámbito de las telecomunicaciones, especialmente en actividades de investigación, desarrollo e innovación (I+D+i). Este grupo busca actuar como nexo entre pequeñas y medianas empresas innovadoras, startups, grandes compañías y centros académicos, maximizando así el impacto tecnológico y fortaleciendo la presencia del COIT en el entorno universitario.
 
+<section class="coit-banda" markdown="1">
+
 # Objetivos principales
 
-- Promover la colaboración universidad-empresa: identificando sinergias y oportunidades conjuntas en proyectos de I+D+i.
-- Visibilizar proyectos innovadores: difundiendo iniciativas destacadas surgidas en el ámbito universitario y empresarial a través de las plataformas del COIT y Teleco Renta.
-- Facilitar consorcios público-privados: apoyando la formación de consorcios similares a los promovidos en iniciativas europeas.
-- Incrementar la presencia del COIT: fortaleciendo la relación con universidades, empresas y organismos del ámbito tecnológico.
+- **Promover la colaboración universidad-empresa** Identificando sinergias y oportunidades conjuntas en proyectos de I+D+i.
+- **Visibilizar proyectos innovadores** Difundiendo iniciativas destacadas surgidas en el ámbito universitario y empresarial a través de las plataformas del COIT y Teleco Renta.
+- **Facilitar consorcios público-privados** Apoyando la formación de consorcios similares a los promovidos en iniciativas europeas.
+- **Incrementar la presencia del COIT** Fortaleciendo la relación con universidades, empresas y organismos del ámbito tecnológico.
+{: .coit-tarjetas}
 
----
+</section>
 
 # Bridge it!
 
@@ -56,12 +56,12 @@ Puedes:
 
 Para que el filtrado y el matching funcionen:
 
-- **Elevator pitch**: 1–2 frases (como mucho, **240 caracteres**). La idea es expilcar qué haces, para quién, y en qué destacas.
+- **Elevator pitch**: 1–2 frases (como mucho, **240 caracteres**). La idea es explicar qué haces, para quién, y en qué destacas.
 
 - **Resumen corto de actividades (hasta 1200 caracteres)**:  
   Explica con algo más de contexto: capacidades, casos de uso, infraestructuras, productos, etc. Si quieres que sea más dinámico, puedes mandar una nota de `markdown` [aquí](mailto:aamor@coit.es). También puedes poner directamente la página web de tu grupo/empresa.
 
-- **Keywords de temática**: escoge las que más identifiquen tu actividad. Si quieres que añadamos alguna keywork, escríbenos 
+- **Keywords de temática**: escoge las que más identifiquen tu actividad. Si quieres que añadamos alguna keyword, escríbenos 
 
 - **Keywords de convocatorias**: Marca las convocatorias/vías de colaboración que te interesan (aunque estén cerradas ahora). Sirve para encontrar socios y preparar propuestas futuras.
 
@@ -70,6 +70,8 @@ Para que el filtrado y el matching funcionen:
 Manda un correo [aquí](mailto:aamor@coit.es) y te ponemos en contacto con el grupo/empresa que estés interesado.
 
 ---
+
+<section class="coit-banda" markdown="1">
 
 ## Keywords de temática
 
@@ -103,8 +105,9 @@ Manda un correo [aquí](mailto:aamor@coit.es) y te ponemos en contacto con el gr
 - **Comunicaciones cuánticas**
 - **Estandarización**
 - **Sostenibilidad/eficiencia energética**
+{: .coit-etiquetas}
 
----
+</section>
 
 ## Keywords de convocatorias y vías de colaboración (con enlaces)
 

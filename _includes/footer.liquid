@@ -1,30 +1,36 @@
-{% capture footer_contents %}
-  &copy; Copyright {{ site.time | date: '%Y' }}
-  {{ site.first_name }}
-  {{ site.middle_name }}
-  {{ site.last_name }}. {{ site.footer_text }}
-  {% if site.impressum_path %}
-    <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>.
-  {% endif %}
-  {% if site.last_updated %}
-    Last updated: {{ 'now' | date: '%B %d, %Y' }}.
-  {% endif %}
-{% endcapture %}
-
-{% if site.footer_fixed %}
-  <footer class="fixed-bottom" role="contentinfo">
-    <div class="container mt-0">
-      {{ footer_contents }}
+<footer class="coit-pie mt-5" role="contentinfo">
+  <div class="container">
+    <div class="coit-pie__medio">
+      <div class="coit-pie__contacto">
+        <img src="{{ '/assets/img/coit/simbolo-coit-blanco.svg' | relative_url }}" alt="COIT" width="62" height="62">
+        <div>
+          <div>Colegio Oficial de Ingenieros de Telecomunicación</div>
+          <div>C/ Almagro, 2 - 28010 Madrid</div>
+          <div>
+            GT Ciencia: <a href="mailto:{{ site.coit.email }}">{{ site.coit.email }}</a>
+          </div>
+        </div>
+      </div>
+      <div class="coit-pie__caja">
+        <img src="{{ '/assets/img/bridgeit/bridgeit-blanco.svg' | relative_url }}" alt="Bridge it!" width="170" height="36">
+        <p>El directorio que conecta grupos de investigación y empresas.</p>
+        <a class="coit-btn" href="{{ '/bridgeit/' | relative_url }}">Ver el directorio</a>
+      </div>
     </div>
-  </footer>
-{% else %}
-  <footer class="sticky-bottom mt-5" role="contentinfo">
-    {% if site.newsletter.enabled %}
-      {% include newsletter.liquid %}
-    {% endif %}
-
-    <div class="container">
-      {{ footer_contents }}
+    <div class="coit-pie__final">
+      <div>
+        <div>&copy; {{ site.time | date: '%Y' }} GT Ciencia, Colegio Oficial de Ingenieros de Telecomunicación</div>
+        <div class="coit-pie__creditos">
+          {{ site.footer_text }}
+          {% if site.last_updated %}Última actualización: {{ 'now' | date: '%d/%m/%Y' }}.{% endif %}
+        </div>
+      </div>
+      <ul class="coit-pie__redes">
+        <li><a href="https://www.facebook.com/coitaeit" aria-label="Facebook del COIT" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i></a></li>
+        <li><a href="https://x.com/COIT_AEIT" aria-label="X del COIT" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i></a></li>
+        <li><a href="https://www.instagram.com/coit_aeit" aria-label="Instagram del COIT" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a></li>
+        <li><a href="https://www.linkedin.com/company/coit_aeit-colegio-oficial-y-asociaci%C3%B3n-espa%C3%B1ola-de-ingenieros-de-telecomunicaci%C3%B3n" aria-label="LinkedIn del COIT" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i></a></li>
+      </ul>
     </div>
-  </footer>
-{% endif %}
+  </div>
+</footer>

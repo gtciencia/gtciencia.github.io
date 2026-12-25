@@ -2,43 +2,29 @@
 layout: default
 ---
 <div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
+  <header class="post-header coit-hero">
+    <div class="coit-hero__fila">
+      <div class="coit-hero__texto">
+        {% if page.hero.etiqueta %}<span class="coit-hero__etiqueta">{{ page.hero.etiqueta }}</span>{% endif %}
+        <h1 class="post-title">{{ page.hero.titulo | default: site.title }}</h1>
+        {% if page.hero.texto %}<p>{{ page.hero.texto }}</p>{% endif %}
+        <div class="coit-hero__botones">
+          <a class="coit-btn" href="{{ '/bridgeit/' | relative_url }}">Ver el directorio</a>
+          {% if site.coit.form_url %}
+            <a class="coit-btn coit-btn--linea" href="{{ site.coit.form_url }}" target="_blank" rel="noopener">Enviar ficha</a>
+          {% endif %}
+        </div>
+      </div>
+      {% if page.hero.imagen %}
+        <div class="coit-hero__imagen">
+          <img src="{{ page.hero.imagen | relative_url }}" alt="{{ page.hero.imagen_alt }}">
+        </div>
       {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
+    </div>
   </header>
 
   <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
-      </div>
-    {% endif %}
-
-    <div class="clearfix">{{ content }}</div>
+    <div class="coit-portada">{{ content }}</div>
 
     <!-- News -->
     {% if page.announcements and page.announcements.enabled %}

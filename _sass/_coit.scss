@@ -1,0 +1,451 @@
+/*******************************************************************************
+ * Estilo COIT
+ * Toda la adaptación visual a www.coit.es está en este archivo.
+ * Se carga el último, así que manda sobre el theme al-folio sin modificarlo.
+ * Para ajustar un color o la tipografía basta con cambiar las variables de :root.
+ ******************************************************************************/
+
+:root {
+  --coit-azul: #003150;
+  --coit-azul-medio: #1a5a8a;
+  --coit-azul-footer: #1a4666;
+  --coit-azul-borde: #c9e3fa;
+  --coit-azul-claro: #eaf3fb;
+  --coit-naranja: #f28c32;
+  --coit-naranja-hover: #d97720;
+  --coit-texto: #1e1f24;
+  --coit-gris: #62636c;
+  --coit-radio: 4px;
+  // Geogrotesque es la tipografía de coit.es, pero es de pago. Blinker es la
+  // alternativa libre más parecida (Google Fonts, cargada desde _config.yml).
+  --coit-fuente: "Geogrotesque", "Blinker", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  // Variables propias de al-folio
+  --global-text-color: var(--coit-texto);
+  --global-text-color-light: var(--coit-gris);
+  --global-theme-color: var(--coit-azul-medio);
+  --global-hover-color: var(--coit-naranja);
+  --global-divider-color: #dae0e6;
+  --global-footer-bg-color: var(--coit-azul);
+  --global-footer-text-color: #fff;
+  --global-code-bg-color: var(--coit-azul-claro);
+  --global-back-to-top-bg-color: var(--coit-azul);
+}
+
+// Base
+
+body {
+  font-family: var(--coit-fuente);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-x: clip;
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--coit-azul);
+    font-family: var(--coit-fuente);
+    font-weight: 600;
+    scroll-margin-top: 130px;
+  }
+
+  h1 { font-size: 2rem; line-height: 1.25; }
+  h2 { font-size: 1.75rem; line-height: 1.3; }
+  h3 { font-size: 1.4rem; line-height: 1.35; }
+
+  strong,
+  b { font-weight: 600; }
+
+  code { color: var(--coit-azul-medio); }
+}
+
+body.fixed-top-nav { padding-top: 106px; }
+
+.container[role="main"] { margin-top: 0 !important; }
+
+.post article a:hover { color: var(--coit-naranja-hover); }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--coit-naranja);
+  outline-offset: 2px;
+}
+
+// Banda de color a todo el ancho dentro del contenedor central
+@mixin coit-a-sangre {
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding-left: calc(50vw - 50%);
+  padding-right: calc(50vw - 50%);
+}
+
+// al-folio fija el color de cada p, li o div: sobre fondo azul debe heredarse
+.coit-topbar,
+.coit-hero__texto,
+footer.coit-pie {
+  color: #fff;
+
+  div,
+  span,
+  p,
+  li,
+  strong { color: inherit; }
+}
+
+// Botones
+
+.coit-btn {
+  background: var(--coit-naranja);
+  border: 1px solid var(--coit-naranja);
+  border-radius: var(--coit-radio);
+  color: #fff;
+  display: inline-block;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 10px 20px;
+  text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s;
+
+  &:hover,
+  a &:hover {
+    background: var(--coit-naranja-hover);
+    border-color: var(--coit-naranja-hover);
+    color: #fff;
+    text-decoration: none;
+  }
+
+  &.coit-btn--linea {
+    background: transparent;
+    border-color: #fff;
+
+    &:hover { background: #fff; color: var(--coit-azul); }
+  }
+}
+
+// Cabecera
+
+.coit-topbar {
+  background: var(--coit-azul);
+  color: #fff;
+  font-size: 0.95rem;
+
+  .container {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 7px;
+    padding-top: 7px;
+  }
+
+  a {
+    color: #fff;
+    margin-left: 1.5rem;
+
+    &:hover { color: var(--coit-naranja); text-decoration: none; }
+  }
+}
+
+#navbar.navbar {
+  background: #fff;
+  border-bottom: 1px solid var(--global-divider-color);
+  display: block;
+  opacity: 1;
+  padding: 0;
+
+  .coit-nav { min-height: 69px; padding-left: 15px; padding-right: 15px; }
+
+  .navbar-toggler { border: 0; padding-right: 0; }
+
+  .navbar-brand {
+    align-items: center;
+    display: flex;
+    margin: 0;
+    padding: 0;
+
+    img { height: 44px; width: auto; }
+  }
+
+  .coit-marca {
+    border-left: 1px solid var(--global-divider-color);
+    margin-left: 1rem;
+    padding: 0.3rem 0 0.3rem 1rem;
+
+    img { height: 36px; }
+  }
+
+  .navbar-nav { align-items: center; }
+
+  .nav-link {
+    border-bottom: 3px solid transparent;
+    color: var(--coit-texto);
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 0 0.75rem;
+    padding: 0.5rem 0.1rem;
+  }
+
+  .nav-link:hover { color: var(--coit-azul-medio); }
+
+  .nav-item.active > .nav-link {
+    border-bottom-color: var(--coit-naranja);
+    color: var(--coit-azul);
+  }
+
+  .coit-btn { margin-left: 1rem; white-space: nowrap; }
+}
+
+@media (max-width: 767.98px) {
+  body.fixed-top-nav { padding-top: 69px; }
+
+  .coit-topbar { display: none; }
+
+  #navbar.navbar {
+    .navbar-brand img { height: 34px; }
+
+    .coit-marca { margin-left: 0.75rem; padding-left: 0.75rem; }
+
+    .coit-marca img { height: 26px; }
+
+    .navbar-nav { align-items: stretch; padding: 0.5rem 0 1.25rem; text-align: left; }
+
+    .nav-link { border-bottom: 1px solid var(--global-divider-color); margin: 0; padding: 0.75rem 0; }
+
+    .coit-btn { margin: 1rem 0 0; }
+  }
+}
+
+// Título de las páginas interiores
+
+.coit-titulo {
+  @include coit-a-sangre;
+  background: var(--coit-azul-claro);
+  margin-bottom: 2.5rem;
+  padding-bottom: 2.75rem;
+  padding-top: 2.75rem;
+  text-align: center;
+
+  .post-title { font-size: 2.5rem; margin: 0; }
+
+  .post-description { color: var(--coit-gris); margin: 0; }
+}
+
+// Portada
+
+.coit-hero {
+  @include coit-a-sangre;
+  background: var(--coit-azul) url("../img/coit/fondo-hero.svg") no-repeat right bottom;
+  color: #fff;
+  padding-bottom: 5rem;
+  padding-top: 5rem;
+
+  .coit-hero__fila { align-items: center; display: flex; gap: 4rem; justify-content: space-between; }
+
+  .coit-hero__texto { max-width: 600px; }
+
+  .coit-hero__texto .coit-hero__etiqueta {
+    background: var(--coit-azul-claro);
+    border-radius: var(--coit-radio);
+    color: var(--coit-azul-medio);
+    display: inline-block;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    padding: 2px 14px;
+  }
+
+  h1 { color: #fff; font-size: 3.25rem; line-height: 1.15; margin: 0 0 1.25rem; }
+
+  p { font-size: 1.2rem; margin: 0 0 2rem; }
+
+  .coit-hero__botones { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+  .coit-hero__imagen {
+    background: #fff;
+    border-radius: var(--coit-radio);
+    flex: 0 1 500px;
+    padding: 2.5rem 2rem;
+
+    img { display: block; height: auto; width: 100%; }
+  }
+}
+
+@media (max-width: 767.98px) {
+  .coit-hero {
+    padding-bottom: 3rem;
+    padding-top: 2rem;
+
+    .coit-hero__fila { align-items: stretch; flex-direction: column-reverse; gap: 2rem; }
+
+    .coit-hero__imagen { flex: none; padding: 1.5rem; }
+
+    h1 { font-size: 2.25rem; }
+  }
+
+  .coit-titulo { padding-bottom: 1.75rem; padding-top: 1.75rem; }
+}
+
+.coit-portada {
+  > * {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 860px;
+  }
+
+  > hr { border: 0; margin: 1rem 0; }
+
+  > p:first-child { font-size: 1.15rem; margin-bottom: 3rem; margin-top: 3.5rem; text-align: center; }
+
+  > h1 { margin-bottom: 1.5rem; margin-top: 3.5rem; text-align: center; }
+
+  > h2 { margin-bottom: 1rem; margin-top: 2.75rem; }
+
+  > h3 { margin-bottom: 0.75rem; margin-top: 2rem; }
+
+  li { margin-bottom: 0.4rem; }
+
+  // Tarjetas: en Markdown, {: .coit-tarjetas} debajo de la lista
+  .coit-tarjetas {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(4, 1fr);
+    list-style: none;
+    max-width: none;
+    padding: 0;
+
+    li {
+      background: #fff;
+      border: 1px solid var(--coit-azul-borde);
+      border-radius: var(--coit-radio);
+      color: var(--coit-gris);
+      margin: 0;
+      padding: 1.75rem;
+
+      &::before {
+        background: var(--coit-azul-medio);
+        border-radius: 3px;
+        content: "";
+        display: block;
+        height: 22px;
+        margin-bottom: 1.25rem;
+        width: 22px;
+      }
+    }
+
+    strong { color: var(--coit-azul); display: block; font-size: 1.25rem; line-height: 1.3; margin-bottom: 0.5rem; }
+  }
+
+  // Banda celeste: en Markdown, <section class="coit-banda" markdown="1">
+  > .coit-banda {
+    @include coit-a-sangre;
+    background: var(--coit-azul-claro);
+    max-width: none;
+    padding-bottom: 4rem;
+    padding-top: 3.5rem;
+
+    > h1,
+    > h2 { margin: 0 0 2rem; text-align: center; }
+  }
+
+  // Etiquetas: en Markdown, {: .coit-etiquetas} debajo de la lista
+  .coit-etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    list-style: none;
+    margin: 0 auto;
+    max-width: 960px;
+    padding: 0;
+
+    li {
+      background: #fff;
+      border: 1px solid var(--coit-azul-borde);
+      border-radius: var(--coit-radio);
+      color: var(--coit-azul-medio);
+      margin: 0;
+      padding: 3px 14px;
+    }
+  }
+}
+
+@media (max-width: 991.98px) {
+  .coit-portada .coit-tarjetas { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 575.98px) {
+  .coit-portada > p:first-child { margin-top: 2rem; text-align: left; }
+
+  .coit-portada .coit-tarjetas { grid-template-columns: 1fr; }
+}
+
+// Pie
+
+footer.coit-pie {
+  background: var(--coit-azul);
+  border: 0;
+  color: #fff;
+  font-size: 1rem;
+  padding: 0;
+
+  .container { text-align: left; }
+
+  a {
+    color: #fff;
+
+    &:hover { color: var(--coit-naranja); text-decoration: none; }
+  }
+
+  .coit-pie__medio {
+    align-items: center;
+    border-bottom: 1px solid var(--coit-azul-medio);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: space-between;
+    padding: 3rem 0;
+  }
+
+  .coit-pie__contacto { align-items: center; display: flex; gap: 2rem; }
+
+  .coit-pie__caja {
+    background: var(--coit-azul-footer);
+    border-radius: var(--coit-radio);
+    max-width: 440px;
+    padding: 1.25rem 1.5rem;
+
+    p { margin: 0.75rem 0 1rem; }
+  }
+
+  .coit-pie__final {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    justify-content: space-between;
+    padding: 1.75rem 0;
+  }
+
+  .coit-pie__creditos { font-size: 0.875rem; opacity: 0.8; }
+
+  .coit-pie__redes {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    a {
+      align-items: center;
+      background: var(--coit-azul-footer);
+      border-radius: var(--coit-radio);
+      display: flex;
+      height: 44px;
+      justify-content: center;
+      width: 44px;
+    }
+  }
+}

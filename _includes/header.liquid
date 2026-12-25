@@ -1,29 +1,28 @@
 <header>
   <!-- Nav Bar -->
-  <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
-    <div class="container">
-      {% if page.permalink != '/' %}
-        <a class="navbar-brand title font-weight-lighter" href="{{ site.baseurl }}/">
-          {% if site.title == 'blank' %}
-            {% if site.first_name %}
-              <span class="font-weight-bold">
-                {{- site.first_name -}}
-              </span>
-            {% endif %}
-            {% if site.middle_name %}
-              {{- site.middle_name -}}
-            {% endif %}
-            {% if site.last_name %}
-              {{- site.last_name -}}
-            {% endif %}
-          {% else %}
-            {{- site.title -}}
-          {% endif %}
-        </a>
-      {% elsif site.enable_navbar_social %}
-        <!-- Social Icons -->
-        <div class="navbar-brand social">{% include social.liquid %}</div>
-      {% endif %}
+  <nav id="navbar" class="navbar navbar-light navbar-expand-md {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
+    <!-- Barra superior, como en coit.es -->
+    <div class="coit-topbar">
+      <div class="container">
+        <span>GT Ciencia, grupo de trabajo del COIT</span>
+        <div>
+          <a href="https://www.coit.es" target="_blank" rel="noopener">coit.es</a>
+          <a href="mailto:{{ site.coit.email }}">Contacto</a>
+        </div>
+      </div>
+    </div>
+    <div class="container coit-nav">
+      <a class="navbar-brand" href="{{ '/' | relative_url }}">
+        <img
+          src="{{ '/assets/img/coit/logo-coit.svg' | relative_url }}"
+          alt="Colegio Oficial de Ingenieros de Telecomunicación"
+          width="158"
+          height="44"
+        >
+        <span class="coit-marca">
+          <img src="{{ '/assets/img/bridgeit/bridgeit-color.svg' | relative_url }}" alt="Bridge it!" width="170" height="36">
+        </span>
+      </a>
       <!-- Navbar Toggle -->
       <button
         class="navbar-toggler collapsed ml-auto"
@@ -117,6 +116,12 @@
               {% endif %}
             {% endif %}
           {% endfor %}
+          {% if site.coit.form_url %}
+            <!-- Botón de alta (el “COLÉGIATE” de coit.es) -->
+            <li class="nav-item">
+              <a class="coit-btn" href="{{ site.coit.form_url }}" target="_blank" rel="noopener">Enviar ficha</a>
+            </li>
+          {% endif %}
           {% if site.search_enabled %}
             <!-- Search -->
             <li class="nav-item">

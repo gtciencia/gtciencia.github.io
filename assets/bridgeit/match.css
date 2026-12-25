@@ -1,21 +1,21 @@
 /* assets/bridgeit/match.css — estilos del directorio “Bridge it!” (al-folio compatible)
    Paleta:
-   - base:   #003f6f
-   - acento: #f39700
+   - base:   #003150
+   - acento: #f28c32
 */
 
 .match-app{
-  --gt-base: #003f6f;
-  --gt-accent: #f39700;
+  --gt-base: #003150;
+  --gt-accent: #f28c32;
 
   /* Si en _config.yml ya has puesto 1200px, esto simplemente acompaña */
   width: 100%;
-  max-width: 1200px;
+  max-width: 1280px;
   margin: 0 auto;
 
   display: grid;
   grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
-  gap: 16px;
+  gap: 24px;
   align-items: start;
 }
 
@@ -29,13 +29,13 @@
    --------------------------- */
 
 .match-app .filters{
-  border: 1px solid rgba(0,0,0,0.12);
-  border-radius: 12px;
+  border: 1px solid #c9e3fa;
+  border-radius: 4px;
   padding: 1rem;
 
   /* En al-folio el navbar suele ser fixed-top -> dejamos margen */
   position: sticky;
-  top: 5rem; /* evita que el navbar se “coma” los filtros al hacer scroll */
+  top: 126px; /* evita que el navbar se “coma” los filtros al hacer scroll */
   align-self: start;
 
   background: var(--global-bg-color, #fff);
@@ -51,7 +51,7 @@
 .match-app .block{ margin: 0 0 1rem 0; }
 
 .match-app .block-title{
-  font-weight: 650;
+  font-weight: 600;
   margin-bottom: 0.4rem;
 }
 
@@ -109,7 +109,7 @@
 .match-app .two-columns{
   display:grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: 24px;
 }
 
 @media (max-width: 980px){
@@ -143,8 +143,8 @@
 }
 
 .match-app .card{
-  border: 1px solid rgba(0,0,0,0.12);
-  border-radius: 12px;
+  border: 1px solid #c9e3fa;
+  border-radius: 4px;
   padding: 0.85rem;
   background: var(--global-bg-color, #fff);
 }
@@ -171,9 +171,9 @@
 .match-app .card-logo{
   width: 34px;
   height: 34px;
-  border-radius: 10px;
+  border-radius: 4px;
   object-fit: cover;
-  border: 1px solid rgba(0,0,0,0.12);
+  border: 1px solid #c9e3fa;
   background: #fff;
   flex: 0 0 auto;
 }
@@ -210,21 +210,21 @@
   align-items:center;
   white-space: nowrap;
   padding: 0.15rem 0.6rem;
-  border-radius: 999px;
+  border-radius: 4px;
   font-size: 0.8rem;
-  font-weight: 750;
+  font-weight: 600;
   border: 1px solid transparent;
 }
 
 .match-app .type-pill--grupo{
-  background: rgba(0, 63, 111, 0.12);
-  border-color: rgba(0, 63, 111, 0.30);
+  background: rgba(26, 90, 138, 0.12);
+  border-color: rgba(26, 90, 138, 0.30);
   color: var(--gt-base);
 }
 
 .match-app .type-pill--empresa{
-  background: rgba(243, 151, 0, 0.22);
-  border-color: rgba(243, 151, 0, 0.55);
+  background: rgba(242, 140, 50, 0.22);
+  border-color: rgba(242, 140, 50, 0.55);
   color: #7a4700;
 }
 
@@ -234,7 +234,7 @@
 }
 
 .match-app .summary--pitch{
-  font-weight: 520;
+  font-weight: 400;
 }
 
 /* Chips: todas las temáticas + convocatorias (sin límite) */
@@ -246,7 +246,7 @@
 }
 
 .match-app .tag{
-  border-radius: 999px;
+  border-radius: 4px;
   padding: 0.08rem 0.5rem;
   font-size: 0.82rem;
   border: 1px solid transparent;
@@ -254,21 +254,21 @@
 }
 
 .match-app .tag--tem{
-  background: rgba(0, 63, 111, 0.08);
-  border-color: rgba(0, 63, 111, 0.20);
+  background: rgba(26, 90, 138, 0.08);
+  border-color: rgba(26, 90, 138, 0.20);
   color: var(--gt-base);
 }
 
 .match-app .tag--convo{
-  background: rgba(243, 151, 0, 0.18);
-  border-color: rgba(243, 151, 0, 0.40);
+  background: rgba(242, 140, 50, 0.18);
+  border-color: rgba(242, 140, 50, 0.40);
   color: #7a4700;
 }
 
 /* Estado vacío */
 .match-app .empty{
-  border: 1px dashed rgba(0,0,0,0.22);
-  border-radius: 12px;
+  border: 1px dashed #c9e3fa;
+  border-radius: 4px;
   padding: 1rem;
   margin-top: 1rem;
 }
@@ -278,13 +278,13 @@
    --------------------------- */
 
 .match-app .submit{
-  border-top: 1px solid rgba(0,0,0,0.12);
+  border-top: 1px solid #c9e3fa;
   padding-top: 0.9rem;
 }
 
 .match-app .submit-title{
   margin: 0 0 0.4rem 0;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .match-app .submit-link{
@@ -300,7 +300,7 @@
 .match-app button,
 .match-app .submit-link,
 .match-item button{
-  border-radius: 8px;
+  border-radius: 4px;
   padding: 0.42rem 0.75rem;
   font-size: 0.95rem;
   line-height: 1.1;
@@ -316,7 +316,7 @@
 .match-app button:hover{
   background: var(--gt-accent);
   border-color: var(--gt-accent);
-  color: #000;
+  color: #fff;
 }
 
 .match-app .submit-link{
@@ -328,7 +328,7 @@
 .match-app .submit-link:hover{
   background: var(--gt-accent);
   border-color: var(--gt-accent);
-  color: #000;
+  color: #fff;
 }
 
 .match-app #clearFilters{
@@ -340,7 +340,7 @@
 .match-app #clearFilters:hover{
   background: var(--gt-accent);
   border-color: var(--gt-accent);
-  color: #000;
+  color: #fff;
 }
 
 /* ---------------------------
@@ -348,8 +348,8 @@
    --------------------------- */
 
 .match-item{
-  --gt-base: #003f6f;
-  --gt-accent: #f39700;
+  --gt-base: #003150;
+  --gt-accent: #f28c32;
 }
 
 .match-item .item-top{ margin: 0 0 0.8rem 0; }
@@ -385,40 +385,40 @@
 .match-item .item-logo{
   width: 56px;
   height: 56px;
-  border-radius: 14px;
+  border-radius: 4px;
   object-fit: cover;
-  border: 1px solid rgba(0,0,0,0.12);
+  border: 1px solid #c9e3fa;
   background: #fff;
 }
 
 .match-item .item-badge{
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: 4px;
   font-size: 0.9rem;
-  font-weight: 650;
+  font-weight: 600;
   border: 1px solid transparent;
   white-space: nowrap;
   margin-top: 2px;
 }
 
 .match-item .item-badge.grupo{
-  background: rgba(0, 63, 111, 0.12);
-  border-color: rgba(0, 63, 111, 0.30);
+  background: rgba(26, 90, 138, 0.12);
+  border-color: rgba(26, 90, 138, 0.30);
   color: var(--gt-base);
 }
 
 .match-item .item-badge.empresa{
-  background: rgba(243, 151, 0, 0.22);
-  border-color: rgba(243, 151, 0, 0.55);
+  background: rgba(242, 140, 50, 0.22);
+  border-color: rgba(242, 140, 50, 0.55);
   color: #7a4700;
 }
 
 .match-item .item-pitch{
   margin: 0.55rem 0 0 0;
   padding: 0.65rem 0.75rem;
-  border-radius: 12px;
-  border: 1px solid rgba(243, 151, 0, 0.40);
-  background: rgba(243, 151, 0, 0.12);
+  border-radius: 4px;
+  border: 1px solid rgba(242, 140, 50, 0.40);
+  background: rgba(242, 140, 50, 0.12);
   color: #5a3500;
   font-size: 1.05rem;
   line-height: 1.25;
@@ -428,10 +428,10 @@
 .match-item .item-callout{
   margin: 0.9rem 0;
   padding: 0.65rem 0.8rem;
-  border-radius: 12px;
-  border: 1px solid rgba(0,0,0,0.12);
+  border-radius: 4px;
+  border: 1px solid #c9e3fa;
   border-left: 4px solid var(--gt-accent);
-  background: rgba(0,0,0,0.03);
+  background: #eaf3fb;
   font-size: 0.95rem;
 }
 
@@ -457,7 +457,7 @@
 .match-item .item-md img{
   max-width: 100%;
   height: auto;
-  border-radius: 12px;
+  border-radius: 4px;
 }
 
 .match-item .item-md iframe,
@@ -477,7 +477,7 @@
 .match-item .item-tags h3,
 .match-item .item-links h3{
   color: var(--gt-base);
-  border-bottom: 2px solid rgba(0, 63, 111, 0.15);
+  border-bottom: 2px solid rgba(26, 90, 138, 0.15);
   padding-bottom: 4px;
 }
 
@@ -489,21 +489,21 @@
 }
 
 .match-item .tag{
-  border-radius: 999px;
+  border-radius: 4px;
   padding: 0.1rem 0.55rem;
   font-size: 0.86rem;
   border: 1px solid transparent;
 }
 
 .match-item .tag--tem{
-  background: rgba(0, 63, 111, 0.08);
-  border-color: rgba(0, 63, 111, 0.20);
+  background: rgba(26, 90, 138, 0.08);
+  border-color: rgba(26, 90, 138, 0.20);
   color: var(--gt-base);
 }
 
 .match-item .tag--convo{
-  background: rgba(243, 151, 0, 0.18);
-  border-color: rgba(243, 151, 0, 0.40);
+  background: rgba(242, 140, 50, 0.18);
+  border-color: rgba(242, 140, 50, 0.40);
   color: #7a4700;
 }
 
@@ -519,9 +519,85 @@
 .match-item .materials a{
   text-decoration: underline;
   color: var(--gt-base);
-  font-weight: 550;
+  font-weight: 600;
 }
 
 .match-item .materials a:hover{
   color: var(--gt-accent);
 }
+
+/* ---------------------------
+   ESTILO COIT (www.coit.es)
+   --------------------------- */
+
+.match-app h2,
+.match-app .card .name{ font-size: 1.25rem; }
+
+.match-app .search{
+  width: 100%;
+  border: 1px solid #dae0e6;
+  border-radius: 4px;
+  padding: 0.55rem 0.75rem;
+}
+
+.match-app .facet input{ accent-color: var(--gt-base); }
+
+.match-app .filters,
+.match-app .card{ padding: 1.25rem; }
+
+.match-app .card{
+  box-shadow: none;
+  transition: border-color 0.15s;
+}
+
+.match-app .card:hover{ border-color: #1a5a8a; }
+.match-app .card--grupo:hover{ border-left-color: var(--gt-base); }
+.match-app .card--empresa:hover{ border-left-color: var(--gt-accent); }
+
+.match-app button,
+.match-app .submit-link{
+  font-weight: 600;
+  padding: 0.7rem 1.1rem;
+}
+
+.match-app button:hover,
+.match-app #clearFilters:hover{
+  background: #1a5a8a;
+  border-color: #1a5a8a;
+  color: #fff;
+}
+
+/* El alta es la acción principal: naranja, como en coit.es */
+.match-app .submit-link{
+  background: var(--gt-accent);
+  border-color: var(--gt-accent);
+}
+
+.match-app .submit-link:hover{
+  background: #d97720;
+  border-color: #d97720;
+}
+
+.match-item{
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* Bootstrap da fondo gris y margen a .card-header y .col: aquí no hacen falta */
+.match-app .card-header{
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+.match-app .col{ padding: 0; }
+
+.match-item .item-pitch{ margin-top: 1rem; }
+
+.match-item .item-summary,
+.match-item .item-tags,
+.match-item .item-links{ margin-top: 2rem; }
+
+.match-item .item-summary h3,
+.match-item .item-tags h3,
+.match-item .item-links h3{ margin-bottom: 0.9rem; }

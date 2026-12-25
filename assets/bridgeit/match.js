@@ -257,7 +257,7 @@
         'URL página',
         'URL perfil',
       ],
-      [/p(á|a)gina/i, /perfil/i, /\bprofile\b/i, /url.*(p(á|a)gina|perfil)/i]
+      [/p(á|a)gina bridge/i, /perfil/i, /\bprofile\b/i, /url.*(p(á|a)gina|perfil)/i]
     ));
 
     const logo = safeHref(pickSmart(
@@ -325,8 +325,8 @@
 
   function makeDetailHref(id) {
     if (!DETAIL_URL) return '#';
-    // Pasamos también el CSV para que /bridgeit/item/ funcione aunque se abra “directo”
-    return `${DETAIL_URL}?id=${encodeURIComponent(id)}&csv=${encodeURIComponent(CSV_URL)}`;
+    // La ficha lee el CSV de su propio data-csv-url: la URL no debe poder cambiar el origen de los datos
+    return `${DETAIL_URL}?id=${encodeURIComponent(id)}`;
   }
 
   // ---------- Render ----------
